@@ -42,6 +42,9 @@ import com.cl0udly.suite.launcher.ui.theme.SuiteAccentColors
 private const val PackageBitchord = "com.cl0udly.suite.bitchord"
 private const val PackageYoutube = "com.cl0udly.suite.youtube"
 
+private val DefaultMediaPlayerStyle = MediaPlayerStyle()
+private val DefaultIconDesign = IconDesign()
+
 /** Suite-дашборд на главном экране: заголовок, блок «Сейчас играть» и быстрый запуск клиентов. */
 @Composable
 fun SuiteDashboard(
@@ -70,9 +73,9 @@ fun SuiteDashboard(
                     .fillMaxWidth()
                     .padding(horizontal = LauncherLayout.ContentInset, vertical = 4.dp),
                 shape = LauncherLayout.RowShape,
-                colors = CardDefaults.cardColors(
-                    containerColor = SuiteAccentColors.containerColor(accent)
-                ),
+                colors = remember(accent) {
+                    CardDefaults.cardColors(containerColor = SuiteAccentColors.containerColor(accent))
+                },
             ) {
                 Column(Modifier.padding(16.dp)) {
                     Text(
@@ -84,8 +87,8 @@ fun SuiteDashboard(
                     HomeMediaPlayer(
                         media = media,
                         onCommand = onMediaCommand,
-                        style = MediaPlayerStyle(),
-                        iconDesign = IconDesign(),
+                        style = DefaultMediaPlayerStyle,
+                        iconDesign = DefaultIconDesign,
                     )
                 }
             }
