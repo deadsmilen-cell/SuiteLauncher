@@ -152,6 +152,9 @@
     android:name=".SuiteStatusProvider"
     android:exported="false"
     android:authorities="com.cl0udly.suite.launcher.provider" />
+
+</application>
+
 <shortcuts>
     <shortcut
         android:id="@+id/suite_bitchord"
@@ -182,6 +185,4 @@
         </target>
     </shortcut>
 </shortcuts>
-</application>
-
 </manifest>
