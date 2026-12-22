@@ -55,7 +55,7 @@ fun SuiteDashboard(
         Text(
             text = "Suite",
             modifier = Modifier
-                .padding(horizontal = LauncherLayout.ContentInset, top = 8.dp, bottom = 4.dp),
+                .padding(horizontal = LauncherLayout.ContentInset, vertical = 4.dp),
             style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
             color = appearance.text,
         )
@@ -122,7 +122,7 @@ private fun SuiteLaunchButton(
 ) {
     val context = LocalContext.current
     val packageManager = context.packageManager
-    val installed = remember { packageManager.launchIntentForPackage(packageName) != null }
+    val installed = remember { packageManager.getLaunchIntentForPackage(packageName) != null }
 
     val appLabel = remember(packageName) {
         runCatching {
@@ -162,7 +162,7 @@ private fun SuiteLaunchButton(
             Spacer(Modifier.width(12.dp))
             Column {
                 Text(
-                    text = appLabel,
+                    text = appLabel ?: label,
                     style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
                     color = MaterialTheme.colorScheme.onSurface,
                 )
