@@ -155,7 +155,8 @@
 
 </application>
 
-    <shortcut
+    <shortcuts>
+<shortcut
         android:id="@+id/suite_bitchord"
         android:shortcutEnabled="true">
         <intent-filter>
@@ -183,4 +184,5 @@
             <category android:name="android.intent.category.DEFAULT" />
         </target>
     </shortcut>
+</shortcuts>
 </manifest>

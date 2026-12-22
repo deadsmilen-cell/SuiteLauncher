@@ -22,7 +22,7 @@ class SuiteStatusProvider : ContentProvider() {
         )
         for (p in packages) {
             val installed = getContext().packageManager.getLaunchIntentForPackage(p) != null
-            cursor.addRow(arrayOf(null, p, installed))
+            cursor.addRow(arrayOf<Any?>(null, p, installed))
         }
         return cursor
     }
