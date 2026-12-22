@@ -29,7 +29,7 @@
         tools:ignore="QueryAllPackagesPermission" />
 
     <queries>
-        <provider android:authorities="org.tasks.api" />
+        
         <package android:name="org.tasks" />
         <package android:name="org.breezyweather" />
         <intent>
@@ -148,11 +148,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-    <provider
-    android:name=".SuiteStatusProvider"
-    android:exported="false"
-    android:authorities="com.cl0udly.suite.launcher.provider" />
-
 </application>
 
     
