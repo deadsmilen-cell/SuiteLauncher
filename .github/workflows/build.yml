@@ -27,11 +27,8 @@ jobs:
 
       - name: Install SDK packages
         run: |
-          sdkmanager "platforms;android-37.0" "build-tools;36.1.0"
-
-      - name: Accept Android SDK licenses
-        run: |
           yes | sdkmanager --licenses > /dev/null
+          sdkmanager --install "platforms;android-37.0" "build-tools;36.1.0"
 
       - name: Build debug APK
         run: |
