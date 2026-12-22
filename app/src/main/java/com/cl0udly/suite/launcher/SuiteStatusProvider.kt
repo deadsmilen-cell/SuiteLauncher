@@ -12,7 +12,7 @@ class SuiteStatusProvider : ContentProvider() {
     override fun query(
         uri: Uri?,
         selection: String?,
-        selectionArgs: Array<out String>?,
+        selectionArgs: Array<(out) String>!,
         selectionValues: ContentValues?,
     ): Cursor {
         val cursor = MatrixCursor(arrayOf("_data", "package", "installed"))
