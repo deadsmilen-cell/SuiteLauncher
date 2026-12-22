@@ -127,6 +127,16 @@
             android:exported="false"
             android:theme="@style/Theme.GraceLauncher.Settings" />
         <activity
+            android:name=".SuiteLinkActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="cl0udly" android:host="suite" android:pathPrefix="/suite/" />
+            </intent-filter>
+        </activity>
+        <activity
             android:name=".SettingsActivity"
             android:exported="true"
             android:label="@string/grace_settings"
