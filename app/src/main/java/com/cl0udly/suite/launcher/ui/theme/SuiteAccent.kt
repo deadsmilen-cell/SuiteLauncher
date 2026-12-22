@@ -4,7 +4,7 @@ import androidx.compose.ui.graphics.Color
 
 enum class SuiteAccent { Default, Green, Orange }
 
-object SuiteAccent {
+object SuiteAccentColors {
     fun containerColor(accent: SuiteAccent): Color = when (accent) {
         SuiteAccent.Default -> Color(0xFFEADDFF)
         SuiteAccent.Green -> Color(0xFFD7F0DC)

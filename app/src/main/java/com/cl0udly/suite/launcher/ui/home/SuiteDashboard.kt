@@ -37,6 +37,7 @@ import com.cl0udly.suite.launcher.data.media.NowPlaying
 import com.cl0udly.suite.launcher.ui.components.LauncherLayout
 import com.cl0udly.suite.launcher.ui.theme.LocalLauncherAppearance
 import com.cl0udly.suite.launcher.ui.theme.SuiteAccent
+import com.cl0udly.suite.launcher.ui.theme.SuiteAccentColors
 
 private const val PackageBitchord = "com.cl0udly.suite.bitchord"
 private const val PackageYoutube = "com.cl0udly.suite.youtube"
@@ -70,7 +71,7 @@ fun SuiteDashboard(
                     .padding(horizontal = LauncherLayout.ContentInset, vertical = 4.dp),
                 shape = LauncherLayout.RowShape,
                 colors = CardDefaults.cardColors(
-                    containerColor = SuiteAccent.containerColor(accent)
+                    containerColor = SuiteAccentColors.containerColor(accent)
                 ),
             ) {
                 Column(Modifier.padding(16.dp)) {
@@ -135,8 +136,8 @@ private fun SuiteLaunchButton(
         }.getOrDefault(label)
     }
 
-    val containerColor = SuiteAccent.containerColor(accent)
-    val iconColor = SuiteAccent.iconBackground(accent)
+    val containerColor = SuiteAccentColors.containerColor(accent)
+    val iconColor = SuiteAccentColors.iconBackground(accent)
 
     Box(
         modifier = modifier
