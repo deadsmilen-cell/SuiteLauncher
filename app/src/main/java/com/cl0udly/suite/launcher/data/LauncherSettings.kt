@@ -34,7 +34,7 @@ data class LauncherSettings(
     val dismissThresholdDp: Int = 72,
     val mediaAppKey: String? = null,
     val mediaStyle: MediaPlayerStyle = MediaPlayerStyle(),
-    val weatherEnabled: Boolean = false,
+    val weatherEnabled: Boolean = true,
     val weatherForecastDays: Int = 7,
     val weatherLocationId: String? = null,
     val weatherConnection: WeatherConnectionPreferences = WeatherConnectionPreferences(),

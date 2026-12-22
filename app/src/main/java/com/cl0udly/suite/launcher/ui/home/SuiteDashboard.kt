@@ -36,6 +36,7 @@ import com.cl0udly.suite.launcher.data.media.MediaCommand
 import com.cl0udly.suite.launcher.data.media.NowPlaying
 import com.cl0udly.suite.launcher.ui.components.LauncherLayout
 import com.cl0udly.suite.launcher.ui.theme.LocalLauncherAppearance
+import com.cl0udly.suite.launcher.ui.theme.SuiteAccent
 
 private const val PackageBitchord = "com.cl0udly.suite.bitchord"
 private const val PackageYoutube = "com.cl0udly.suite.youtube"
@@ -46,6 +47,7 @@ fun SuiteDashboard(
     media: NowPlaying?,
     onMediaCommand: (String, MediaCommand) -> Unit = { _, _ -> },
     modifier: Modifier = Modifier,
+    accent: SuiteAccent = SuiteAccent.Default,
 ) {
     val context = LocalContext.current
     val appearance = LocalLauncherAppearance.current
@@ -68,7 +70,7 @@ fun SuiteDashboard(
                     .padding(horizontal = LauncherLayout.ContentInset, vertical = 4.dp),
                 shape = LauncherLayout.RowShape,
                 colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.primaryContainer
+                    containerColor = SuiteAccent.containerColor(accent)
                 ),
             ) {
                 Column(Modifier.padding(16.dp)) {
@@ -101,12 +103,14 @@ fun SuiteDashboard(
                 label = "Bitchord",
                 modifier = Modifier.weight(1f),
                 onLaunch = { launchSuiteApp(context, it) },
+                accent = accent,
             )
             SuiteLaunchButton(
                 packageName = PackageYoutube,
                 label = "YouTube",
                 modifier = Modifier.weight(1f),
                 onLaunch = { launchSuiteApp(context, it) },
+                accent = accent,
             )
         }
     }
@@ -119,6 +123,7 @@ private fun SuiteLaunchButton(
     label: String,
     modifier: Modifier = Modifier,
     onLaunch: (String) -> Unit,
+    accent: SuiteAccent,
 ) {
     val context = LocalContext.current
     val packageManager = context.packageManager
@@ -130,12 +135,8 @@ private fun SuiteLaunchButton(
         }.getOrDefault(label)
     }
 
-    val containerColor = if (installed) {
-        MaterialTheme.colorScheme.primaryContainer
-    } else {
-        MaterialTheme.colorScheme.surfaceContainer
-    }
-    val iconColor = if (installed) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline
+    val containerColor = SuiteAccent.containerColor(accent)
+    val iconColor = SuiteAccent.iconBackground(accent)
 
     Box(
         modifier = modifier

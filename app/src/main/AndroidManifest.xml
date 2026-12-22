@@ -148,6 +148,40 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-    </application>
+    <provider
+    android:name=".SuiteStatusProvider"
+    android:exported="false"
+    android:authorities="com.cl0udly.suite.launcher.provider" />
+<shortcuts>
+    <shortcut
+        android:id="@+id/suite_bitchord"
+        android:shortcutEnabled="true">
+        <intent-filter>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.DEFAULT" />
+            <data android:scheme="cl0udly" android:host="suite" android:path="/bitchord" />
+        </intent-filter>
+        <target>
+            <package android:name="com.cl0udly.suite.bitchord" />
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.DEFAULT" />
+        </target>
+    </shortcut>
+    <shortcut
+        android:id="@+id/suite_youtube"
+        android:shortcutEnabled="true">
+        <intent-filter>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.DEFAULT" />
+            <data android:scheme="cl0udly" android:host="suite" android:path="/youtube" />
+        </intent-filter>
+        <target>
+            <package android:name="com.cl0udly.suite.youtube" />
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.DEFAULT" />
+        </target>
+    </shortcut>
+</shortcuts>
+</application>
 
 </manifest>
